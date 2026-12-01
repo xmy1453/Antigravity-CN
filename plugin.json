@@ -1,0 +1,14 @@
+{
+  "name": "antigravity-cn",
+  "displayName": "Antigravity 一键汉化",
+  "version": "1.1.0",
+  "description": "一键汉化 Antigravity 2.0 桌面端与 Antigravity IDE，内置全套二级菜单词典、独立词典自动识别导入导出、可视化操作面板、自动无损备份与一键取消汉化。",
+  "homepage": "https://github.com/xmy1453/Antigravity-CN",
+  "repository": "https://github.com/xmy1453/Antigravity-CN",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Antigravity 汉化控制面板",
+    "打开 Antigravity 独立词典管理面板",
+    "取消 Antigravity 汉化并还原为原版"
+  ]
+}

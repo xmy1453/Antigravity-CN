@@ -1,0 +1,27 @@
+# Dependencies (dist/ is pre-built and tracked so Windows users can run install.ps1 directly)
+node_modules/
+
+# Release archives & staging output
+release/
+
+# Local plugin runtime data & temporary backups
+.agcn-data/
+*.agcn.bak
+*.agcn.staged
+
+# Logs & diagnostics
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment & secrets
+.env
+.env.*
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

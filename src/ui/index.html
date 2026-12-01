@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity 一键汉化控制台</title>
+  <style>
+/* __INLINE_CSS__ */
+  </style>
+</head>
+<body>
+  <div id="app" class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">汉</div>
+        <div>
+          <h1 class="brand-title">Antigravity 一键汉化</h1>
+          <p class="brand-sub">支持 Antigravity 2.0 桌面端 &amp; Antigravity IDE · 独立词典导入导出 · 自动无损备份</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-refresh" class="btn btn-ghost" type="button" title="重新扫描本机安装目录">重新扫描</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="overview" role="tab" aria-selected="true">一键汉化</button>
+      <button class="tab" data-tab="dictionary" role="tab" aria-selected="false">独立词典中心</button>
+      <button class="tab" data-tab="logs" role="tab" aria-selected="false">日志与说明</button>
+    </nav>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <!-- Tab 1: Overview -->
+    <section id="panel-overview" class="tab-panel active">
+      <div class="hero-card">
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-label">检测到程序</span>
+            <strong id="stat-total" class="stat-value">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">已汉化</span>
+            <strong id="stat-localized" class="stat-value text-success">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">词典词条</span>
+            <strong id="stat-dict" class="stat-value">0</strong>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button id="btn-apply-all" class="btn btn-primary" type="button">一键全部汉化</button>
+          <button id="btn-revert-all" class="btn btn-danger-outline" type="button">取消全部汉化</button>
+        </div>
+      </div>
+
+      <div id="deferred-banner" class="banner banner-warning hidden"></div>
+
+      <div class="section-header">
+        <h2>已检测到的 Antigravity 程序</h2>
+      </div>
+      <div id="installations-list" class="card-list">
+        <div class="empty-state">正在扫描本机 Antigravity 安装目录...</div>
+      </div>
+
+      <div class="card add-path-card">
+        <div class="card-row">
+          <div>
+            <div class="card-title">手动添加自定义安装路径</div>
+            <div class="card-desc">如果你的 Antigravity 安装在非默认盘符（如 D:\Software\Antigravity），可在此添加根目录或 resources 目录。</div>
+          </div>
+        </div>
+        <div class="input-row">
+          <input id="input-custom-path" class="input" type="text" placeholder="例如：C:\Users\你\AppData\Local\Programs\antigravity" />
+          <button id="btn-add-path" class="btn btn-secondary" type="button">添加路径</button>
+        </div>
+      </div>
+
+      <div class="card rule-card">
+        <div class="card-row">
+          <div>
+            <div class="card-title">AI 默认中文回复规则（可选）</div>
+            <div class="card-desc">开启后，Antigravity 智能体在所有对话中默认使用简体中文回复、编写思考摘要与代码注释；可随时一键关闭。</div>
+          </div>
+          <label class="switch" title="切换 AI 默认中文回复规则">
+            <input id="toggle-ai-rule" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Standalone Dictionary Center -->
+    <section id="panel-dictionary" class="tab-panel">
+      <div id="dict-categories" class="pill-grid"></div>
+
+      <!-- Quick One-Click Add -->
+      <div class="card">
+        <div class="card-title">一键添加 / 覆盖单条词条</div>
+        <div class="card-desc">输入英文原文和中文译文，按回车或点击“一键添加”即可保存（自定义词条优先级高于内置词典）。</div>
+        <div class="dict-form">
+          <input id="dict-en" class="input" type="text" placeholder="英文原文（如 New Conversation）" />
+          <input id="dict-zh" class="input" type="text" placeholder="中文译文（如 新建对话）" />
+          <button id="btn-dict-save" class="btn btn-primary" type="button">一键添加</button>
+        </div>
+      </div>
+
+      <!-- Auto-Detect Batch Import -->
+      <div class="card">
+        <div class="card-row">
+          <div>
+            <div class="card-title">自动识别批量导入</div>
+            <div class="card-desc">支持自动识别 JSON / JSONC / 插件词典包 / CSV / TSV / <code>英文 -&gt; 中文</code> / <code>英文：中文</code> / Markdown 交替行。</div>
+          </div>
+          <label class="btn btn-sm btn-secondary file-btn">
+            选择文件导入
+            <input id="dict-import-file" type="file" accept=".json,.txt,.md,.csv,.tsv" hidden />
+          </label>
+        </div>
+        <textarea id="dict-import-text" class="textarea" rows="5" placeholder='直接粘贴任意格式词典内容，例如：&#10;{"Settings": "设置", "New Tab": "新建标签页"}&#10;或：&#10;Copy Project Name：复制项目名称&#10;Delete Project -> 删除项目'></textarea>
+        <div id="dict-import-preview" class="preview-box hidden"></div>
+        <div class="io-toolbar">
+          <label class="checkbox-label">
+            <input id="dict-import-replace" type="checkbox" />
+            <span>覆盖现有自定义词典（不勾选则为合并追加）</span>
+          </label>
+          <div class="io-actions">
+            <button id="btn-dict-preview" class="btn btn-sm btn-ghost" type="button">识别预览</button>
+            <button id="btn-dict-import" class="btn btn-sm btn-primary" type="button">自动识别并一键导入</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- One-Click Export -->
+      <div class="card">
+        <div class="card-title">一键导出词典</div>
+        <div class="card-desc">可将自定义词典、内置词典或全部词典导出为标准文件，便于备份、分享或提交 PR。</div>
+        <div class="io-toolbar" style="margin-top: 10px;">
+          <div class="select-group">
+            <select id="dict-export-scope" class="select">
+              <option value="custom">仅自定义词典</option>
+              <option value="all">全部词典（内置 + 自定义）</option>
+              <option value="builtin">仅内置词典</option>
+            </select>
+            <select id="dict-export-format" class="select">
+              <option value="json">标准 JSON ({ "En": "中" })</option>
+              <option value="package">词典包 JSON（含元信息）</option>
+              <option value="text">纯文本 (En -&gt; 中)</option>
+              <option value="tsv">TSV 表格 (Excel 兼容)</option>
+            </select>
+          </div>
+          <div class="io-actions">
+            <button id="btn-dict-export-copy" class="btn btn-sm btn-secondary" type="button">一键复制</button>
+            <button id="btn-dict-export-download" class="btn btn-sm btn-primary" type="button">一键下载导出</button>
+          </div>
+        </div>
+        <div class="input-row">
+          <input id="dict-export-path" class="input" type="text" placeholder="可选：直接保存到本地路径，如 D:\antigravity-dict.json" />
+          <button id="btn-dict-export-save" class="btn btn-sm btn-secondary" type="button">保存到路径</button>
+        </div>
+      </div>
+
+      <!-- Search & Manage Entries -->
+      <div class="card">
+        <div class="card-row" style="margin-bottom: 10px; flex-wrap: wrap;">
+          <div class="card-title">词条检索与管理</div>
+          <div class="search-controls">
+            <label class="checkbox-label">
+              <input id="dict-only-custom" type="checkbox" />
+              <span>仅看自定义</span>
+            </label>
+            <input id="dict-search" class="input input-sm" type="search" placeholder="搜索英文或中文词条..." />
+          </div>
+        </div>
+        <div id="dict-table" class="dict-table"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Logs & Guide -->
+    <section id="panel-logs" class="tab-panel">
+      <div class="card">
+        <div class="card-title">操作日志</div>
+        <div id="log-list" class="log-list">
+          <div class="empty-state">暂无操作记录。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">安全机制与使用说明</div>
+        <ul class="guide-list">
+          <li><strong>无损备份保证：</strong>首次汉化前会自动将原版 <code>app.asar</code> 或 <code>workbench.html</code> / <code>product.json</code> 备份为 <code>.agcn.bak</code> 并记录 SHA-256 校验值；重复汉化始终基于原版备份生成，绝不叠加污染。</li>
+          <li><strong>一键取消汉化：</strong>点击“取消汉化”会校验备份完整性，原样还原原版文件并清理注入脚本。</li>
+          <li><strong>Windows 运行时占用处理：</strong>若汉化 Antigravity 2.0 自身时 <code>app.asar</code> 被当前进程锁定，插件会自动生成已校验的暂存包和一键替换脚本，退出并运行脚本即可完成替换或还原。</li>
+          <li><strong>词典独立管理：</strong>新增或导入词条后，回到“一键汉化”标签页点击“重新应用汉化”即可同步生效。</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <script>
+/* __INLINE_JS__ */
+  </script>
+</body>
+</html>

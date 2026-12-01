@@ -1,0 +1,134 @@
+[
+  {
+    "pattern": "^Your plan:\\s*(.+)$",
+    "replacement": "当前套餐：$1"
+  },
+  {
+    "pattern": "^You can upgrade to a (.+?) plan to receive higher rate limits\\.?$",
+    "replacement": "您可以升级到 $1 套餐以获得更高的速率配额。"
+  },
+  {
+    "pattern": "^You have used some of your weekly limit, it will fully refresh in (.+?)\\.?$",
+    "replacement": "您已使用部分每周配额，将在 {{DURATION:$1}} 后完全重置。"
+  },
+  {
+    "pattern": "^You have used some of your 5-hour limit, it will fully refresh in (.+?)\\.?$",
+    "replacement": "您已使用部分 5 小时配额，将在 {{DURATION:$1}} 后完全重置。"
+  },
+  {
+    "pattern": "^You have used some of your daily limit, it will fully refresh in (.+?)\\.?$",
+    "replacement": "您已使用部分每日配额，将在 {{DURATION:$1}} 后完全重置。"
+  },
+  {
+    "pattern": "^You have used all of your weekly limit, it will fully refresh in (.+?)\\.?$",
+    "replacement": "您的每周配额已用尽，将在 {{DURATION:$1}} 后完全重置。"
+  },
+  {
+    "pattern": "^You have used all of your 5-hour limit, it will fully refresh in (.+?)\\.?$",
+    "replacement": "您的 5 小时配额已用尽，将在 {{DURATION:$1}} 后完全重置。"
+  },
+  {
+    "pattern": "^It will fully refresh in (.+?)\\.?$",
+    "replacement": "将在 {{DURATION:$1}} 后完全重置。"
+  },
+  {
+    "pattern": "^Refreshes in (.+?)\\.?$",
+    "replacement": "{{DURATION:$1}}后重置"
+  },
+  {
+    "pattern": "^Resets in (.+?)\\.?$",
+    "replacement": "{{DURATION:$1}}后重置"
+  },
+  {
+    "pattern": "^Upgrade to (.+)$",
+    "replacement": "升级到 $1"
+  },
+  {
+    "pattern": "^Signed in as (.+)$",
+    "replacement": "当前登录：$1"
+  },
+  {
+    "pattern": "^(\\d+)\\s+files?\\s+changed$",
+    "replacement": "已更改 $1 个文件"
+  },
+  {
+    "pattern": "^(\\d+)\\s+seconds?\\s+ago$",
+    "replacement": "$1 秒前"
+  },
+  {
+    "pattern": "^(\\d+)\\s+minutes?\\s+ago$",
+    "replacement": "$1 分钟前"
+  },
+  {
+    "pattern": "^(\\d+)\\s+hours?\\s+ago$",
+    "replacement": "$1 小时前"
+  },
+  {
+    "pattern": "^(\\d+)\\s+days?\\s+ago$",
+    "replacement": "$1 天前"
+  },
+  {
+    "pattern": "^(\\d+)\\s+weeks?\\s+ago$",
+    "replacement": "$1 周前"
+  },
+  {
+    "pattern": "^(\\d+)\\s+months?\\s+ago$",
+    "replacement": "$1 个月前"
+  },
+  {
+    "pattern": "^Updated\\s+(\\d+)\\s+minutes?\\s+ago$",
+    "replacement": "$1 分钟前更新"
+  },
+  {
+    "pattern": "^Updated\\s+(\\d+)\\s+hours?\\s+ago$",
+    "replacement": "$1 小时前更新"
+  },
+  {
+    "pattern": "^Updated\\s+just\\s+now$",
+    "replacement": "刚刚更新"
+  },
+  {
+    "pattern": "^Thought\\s+for\\s+(\\d+)\\s*s(?:ec(?:ond)?s?)?$",
+    "replacement": "已思考 $1 秒"
+  },
+  {
+    "pattern": "^Thinking\\s+for\\s+(\\d+)\\s*s(?:ec(?:ond)?s?)?$",
+    "replacement": "正在思考（$1 秒）"
+  },
+  {
+    "pattern": "^(\\d+)\\s+tool\\s+calls?$",
+    "replacement": "$1 次工具调用"
+  },
+  {
+    "pattern": "^(\\d+)\\s+steps?$",
+    "replacement": "$1 个步骤"
+  },
+  {
+    "pattern": "^(\\d+)\\s+of\\s+(\\d+)\\s+completed$",
+    "replacement": "已完成 $1 / $2"
+  },
+  {
+    "pattern": "^(\\d+)\\s+running$",
+    "replacement": "$1 个运行中"
+  },
+  {
+    "pattern": "^(\\d+)\\s+errors?$",
+    "replacement": "$1 个错误"
+  },
+  {
+    "pattern": "^(\\d+)\\s+warnings?$",
+    "replacement": "$1 个警告"
+  },
+  {
+    "pattern": "^(\\d+)\\s+results?$",
+    "replacement": "$1 条结果"
+  },
+  {
+    "pattern": "^Show\\s+(\\d+)\\s+more$",
+    "replacement": "展开其余 $1 项"
+  },
+  {
+    "pattern": "^Version\\s+([\\w.-]+)$",
+    "replacement": "版本 $1"
+  }
+]
